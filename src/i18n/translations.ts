@@ -95,7 +95,7 @@ export const translations = {
       ],
       stats: [
         { value: '۱۱', label: 'خدمت تخصصی' },
-        { value: '۱۲', label: 'نمونه‌کار' },
+        { value: '۷', label: 'نمونه‌کار' },
         { value: '3D', label: 'متریال و نور' },
         { value: '۱۰۰٪', label: 'تمرکز بر جزئیات' },
       ],
@@ -286,7 +286,7 @@ export const translations = {
       ],
       stats: [
         { value: '11', label: 'Specialist services' },
-        { value: '12', label: 'Portfolio works' },
+        { value: '7', label: 'Portfolio works' },
         { value: '3D', label: 'Material & light' },
         { value: '100%', label: 'Focus on detail' },
       ],
