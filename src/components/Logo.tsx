@@ -5,32 +5,32 @@ type LogoSize = 'sm' | 'md' | 'lg' | 'xl';
 
 const SIZES: Record<
   LogoSize,
-  { crown: string; script: string; design: string; designMargin: string }
+  { crown: string; wordmark: string; design: string; gap: string }
 > = {
   sm: {
-    crown: 'h-[0.8rem] w-[1.6rem] min-[380px]:h-[0.92rem] min-[380px]:w-[1.85rem] sm:h-[1.02rem] sm:w-[2.05rem]',
-    script: 'text-[1.55rem] min-[380px]:text-[1.95rem] sm:text-[2.25rem]',
+    crown: 'h-[0.85rem] w-[1.7rem] min-[380px]:h-[0.95rem] min-[380px]:w-[1.9rem] sm:h-[1.05rem] sm:w-[2.1rem]',
+    wordmark: 'text-[1.35rem] min-[380px]:text-[1.55rem] sm:text-[1.7rem]',
     design:
-      'text-[0.36rem] tracking-[0.28em] ps-[0.28em] min-[380px]:text-[0.42rem] min-[380px]:tracking-[0.32em] min-[380px]:ps-[0.32em] sm:text-[0.46rem] sm:tracking-[0.36em] sm:ps-[0.36em]',
-    designMargin: '-mt-[0.3rem] min-[380px]:-mt-[0.37rem] sm:-mt-[0.43rem]',
+      'text-[0.46rem] tracking-[0.3em] ps-[0.3em] min-[380px]:text-[0.52rem] min-[380px]:tracking-[0.32em] min-[380px]:ps-[0.32em] sm:text-[0.56rem] sm:tracking-[0.34em] sm:ps-[0.34em]',
+    gap: 'mt-[0.22rem]',
   },
   md: {
     crown: 'h-[1.25rem] w-[2.5rem]',
-    script: 'text-[2.9rem]',
-    design: 'text-[0.54rem] tracking-[0.4em] ps-[0.4em]',
-    designMargin: '-mt-[0.55rem]',
+    wordmark: 'text-[2.5rem]',
+    design: 'text-[0.78rem] tracking-[0.4em] ps-[0.4em]',
+    gap: 'mt-[0.35rem]',
   },
   lg: {
     crown: 'h-[1.7rem] w-[3.4rem]',
-    script: 'text-[4.1rem]',
-    design: 'text-[0.72rem] tracking-[0.46em] ps-[0.46em]',
-    designMargin: '-mt-[0.8rem]',
+    wordmark: 'text-[3.4rem]',
+    design: 'text-[1rem] tracking-[0.46em] ps-[0.46em]',
+    gap: 'mt-[0.45rem]',
   },
   xl: {
     crown: 'h-[1.4rem] w-[2.8rem] sm:h-[2rem] sm:w-[4rem] md:h-[2.6rem] md:w-[5.2rem]',
-    script: 'text-[3.4rem] sm:text-[5rem] md:text-[6.4rem]',
-    design: 'text-[0.55rem] sm:text-[0.7rem] md:text-[0.82rem] tracking-[0.42em] ps-[0.42em] md:tracking-[0.5em] md:ps-[0.5em]',
-    designMargin: '-mt-[0.55rem] sm:-mt-[0.82rem] md:-mt-[1.15rem]',
+    wordmark: 'text-[3.2rem] sm:text-[4.6rem] md:text-[5.8rem]',
+    design: 'text-[0.8rem] sm:text-[1rem] md:text-[1.15rem] tracking-[0.42em] ps-[0.42em] md:tracking-[0.48em] md:ps-[0.48em]',
+    gap: 'mt-[0.45rem] sm:mt-[0.6rem] md:mt-[0.75rem]',
   },
 };
 
@@ -43,9 +43,9 @@ export function CrownIcon({ className }: { className?: string }) {
         <linearGradient id={`crown-body-${id}`} x1="42" y1="5" x2="42" y2="45" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#ffffff" />
           <stop offset="0.3" stopColor="#e8edf7" />
-          <stop offset="0.55" stopColor="#8e99ae" />
-          <stop offset="0.75" stopColor="#f7f9fd" />
-          <stop offset="1" stopColor="#a6b0c4" />
+          <stop offset="0.55" stopColor="#a8b3c8" />
+          <stop offset="0.75" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#bcc5d6" />
         </linearGradient>
         <linearGradient id={`crown-shine-${id}`} x1="8" y1="20" x2="76" y2="20" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#7cb0ff" />
@@ -76,7 +76,7 @@ interface LogoProps {
   className?: string;
 }
 
-/** The AYRIKDESIGN brand lockup: silver script AYRIK, crown above, spaced DESIGN below. */
+/** The AYRIKDESIGN brand lockup: crown above, bold readable AYRIK wordmark, spaced DESIGN below. */
 export function Logo({ size = 'md', className }: LogoProps) {
   const s = SIZES[size];
   return (
@@ -85,15 +85,20 @@ export function Logo({ size = 'md', className }: LogoProps) {
       className={cn('inline-flex select-none flex-col items-center leading-none', className)}
       aria-label="AYRIKDESIGN"
     >
-      <CrownIcon className={cn('shrink-0 drop-shadow-[0_2px_8px_rgba(124,176,255,0.35)]', s.crown)} />
-      <span className={cn('logo-silver -mt-[0.24em] whitespace-nowrap pb-[0.06em] font-script leading-[0.82]', s.script)}>
+      <CrownIcon className={cn('shrink-0 drop-shadow-[0_2px_10px_rgba(124,176,255,0.4)]', s.crown)} />
+      <span
+        className={cn(
+          'logo-silver whitespace-nowrap pb-[0.05em] font-latin font-extrabold leading-[0.95] tracking-[0.04em]',
+          s.wordmark,
+        )}
+      >
         AYRIK
       </span>
       <span
         className={cn(
-          'font-latin font-semibold leading-none text-silver/80',
+          'font-latin font-bold leading-none text-silver [text-shadow:0_1px_10px_rgba(124,176,255,0.25)]',
           s.design,
-          s.designMargin,
+          s.gap,
         )}
       >
         DESIGN

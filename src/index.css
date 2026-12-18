@@ -119,11 +119,12 @@ html[lang='fa'] .latin-nums {
   }
 
   .logo-silver {
-    background: linear-gradient(180deg, #ffffff 0%, #eef2fa 22%, #9aa4b8 46%, #ffffff 58%, #a6b0c3 80%, #e9eef7 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #f3f6fc 38%, #c6d0e2 55%, #ffffff 72%, #d3daea 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 3px 16px rgba(124, 176, 255, 0.28)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35));
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55)) drop-shadow(0 2px 18px rgba(124, 176, 255, 0.3));
   }
 
   .eyebrow {

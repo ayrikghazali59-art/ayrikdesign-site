@@ -61,7 +61,7 @@ export function Gallery() {
           subtitle={t.gallery.subtitle}
         />
 
-        {/* Transparency note: every current image is a clearly labelled concept placeholder. */}
+        {/* Short portfolio note */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -132,7 +132,7 @@ export function Gallery() {
                     <div className={cn('relative w-full overflow-hidden', item.aspect === 'portrait' ? 'aspect-[3/4]' : 'aspect-[4/3]')}>
                       <img
                         src={item.image}
-                        alt={`${title}${item.placeholder ? ` — ${t.gallery.placeholder}` : ''}`}
+                        alt={title}
                         width={item.aspect === 'portrait' ? 880 : 1184}
                         height={item.aspect === 'portrait' ? 1172 : 880}
                         loading={index < 3 ? 'eager' : 'lazy'}
@@ -147,16 +147,8 @@ export function Gallery() {
                       <div className="absolute inset-0 bg-gradient-to-tr from-electric/25 via-transparent to-violetneon/25 opacity-0 mix-blend-screen transition-opacity duration-500 group-hover:opacity-100" />
                       <div className="absolute inset-0 rounded-[1.45rem] ring-1 ring-inset ring-white/[0.06]" />
 
-                      {/* Top badges */}
-                      <div className="absolute inset-x-4 top-4 flex items-start justify-between gap-2">
-                        {item.placeholder ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/45 px-3 py-1.5 text-[0.65rem] font-semibold text-silver/85 backdrop-blur-md">
-                            <span className="h-1.5 w-1.5 rounded-full bg-electric-light shadow-[0_0_8px_rgba(124,176,255,0.9)]" aria-hidden="true" />
-                            {t.gallery.placeholder}
-                          </span>
-                        ) : (
-                          <span />
-                        )}
+                      {/* Top badge */}
+                      <div className="absolute inset-x-4 top-4 flex items-start justify-end gap-2">
                         <span className="inline-flex h-9 w-9 translate-y-2 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white opacity-0 backdrop-blur-md transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                           <Maximize2 size={15} aria-hidden="true" />
                         </span>

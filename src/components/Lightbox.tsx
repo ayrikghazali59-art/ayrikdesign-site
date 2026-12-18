@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Info, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { GALLERY_CATEGORIES, type GalleryItem } from '../data/gallery';
 import { useLanguage } from '../context/LanguageContext';
@@ -109,7 +109,7 @@ export function Lightbox({ items, index, onClose, onIndexChange }: LightboxProps
           <motion.img
             key={item.id}
             src={item.image}
-            alt={`${title} — ${item.placeholder ? t.gallery.placeholder : 'AYRIKDESIGN'}`}
+            alt={`${title} — AYRIKDESIGN`}
             width={item.aspect === 'portrait' ? 880 : 1184}
             height={item.aspect === 'portrait' ? 1172 : 880}
             draggable={false}
@@ -131,22 +131,10 @@ export function Lightbox({ items, index, onClose, onIndexChange }: LightboxProps
               <span className="h-1.5 w-1.5 rounded-full bg-electric-light" aria-hidden="true" />
               {categoryLabel}
             </span>
-            {item.placeholder ? (
-              <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-[0.68rem] font-semibold text-silver/70">
-                {t.gallery.placeholder}
-              </span>
-            ) : null}
           </div>
 
           <h3 className="mt-5 text-[1.55rem] font-extrabold leading-[1.5] text-white md:text-[1.8rem]">{title}</h3>
           <p className="mt-3 text-[0.9rem] leading-8 text-silver/70">{description}</p>
-
-          {item.placeholder ? (
-            <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-white/[0.08] bg-white/[0.035] px-4 py-3.5">
-              <Info size={15} className="mt-1 shrink-0 text-electric-light/80" aria-hidden="true" />
-              <p className="text-[0.76rem] leading-6 text-silver/60">{t.gallery.placeholderDetail}</p>
-            </div>
-          ) : null}
 
           <div className="mt-6 h-px w-full bg-gradient-to-r from-white/10 via-white/[0.04] to-transparent" />
 
