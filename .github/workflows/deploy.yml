@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -20,22 +20,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Import project files (first run only)
-        if: hashFiles('package.json') == ''
-        run: |
-          curl -fsSL --retry 5 --retry-delay 5 -o /tmp/site.tar.gz "https://tmpfiles.org/dl/1797599797.d5d728b1e5707f7b/wmAZBr68N02d/ayrik-site.tar.gz"
-          mkdir -p /tmp/site
-          tar -xzf /tmp/site.tar.gz -C /tmp/site
-          rm -rf /tmp/site/.github
-          cp -a /tmp/site/. ./
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Add AYRIKDESIGN website source"
-            git push origin HEAD:main
-          fi
 
       - name: Setup Node
         uses: actions/setup-node@v4
