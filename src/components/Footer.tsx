@@ -1,5 +1,5 @@
 import { ArrowUpRight, Sparkles } from 'lucide-react';
-import { CHANNELS, SERVICES, SOCIALS, type ServiceId } from '../config/site';
+import { CHANNELS, SERVICES, SOCIALS, TELEGRAM_BOT, type ServiceId } from '../config/site';
 import { useLanguage } from '../context/LanguageContext';
 import { Logo } from './Logo';
 import { SocialIcon } from './SocialIcon';
@@ -112,6 +112,21 @@ export function Footer({ onSelectService }: FooterProps) {
                 </li>
               ))}
             </ul>
+
+            <a
+              href={TELEGRAM_BOT.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-3 flex items-center gap-2.5 rounded-2xl border border-electric-light/25 bg-electric/[0.10] p-2.5 text-[0.8rem] font-bold text-white transition-colors duration-300 hover:border-electric-light/50 hover:bg-electric/[0.16]"
+            >
+              <SocialIcon icon="send" className="h-[18px] w-[18px] shrink-0" />
+              <span>{t.footer.botLabel}</span>
+              <ArrowUpRight
+                size={12}
+                className="ms-auto shrink-0 text-silver/40 transition-colors group-hover:text-electric-light"
+                aria-hidden="true"
+              />
+            </a>
 
             <h3 className="mt-7 text-[0.86rem] font-extrabold text-white">{t.footer.channelsTitle}</h3>
             <ul className="mt-4 space-y-3">

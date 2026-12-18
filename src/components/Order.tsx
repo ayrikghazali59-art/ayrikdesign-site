@@ -1,6 +1,6 @@
 import { AlertCircle, ArrowUpRight, CheckCircle2, ChevronDown, Copy, Info, PenLine, Send, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from 'react';
-import { CHANNELS, SERVICES, SOCIALS, type OrderServiceSelection } from '../config/site';
+import { CHANNELS, SERVICES, SOCIALS, TELEGRAM_BOT, type OrderServiceSelection } from '../config/site';
 import { useLanguage } from '../context/LanguageContext';
 import { buildOrderMessage, cn, copyToClipboard } from '../lib/utils';
 import { Reveal } from './Reveal';
@@ -358,6 +358,31 @@ export function Order({ selectedService, onServiceChange }: OrderProps) {
                   {t.order.infoTitle}
                 </h3>
                 <p className="mt-3 text-[0.86rem] leading-8 text-silver/60">{t.order.infoText}</p>
+
+                <div className="mt-6 rounded-2xl border border-electric-light/25 bg-gradient-to-br from-electric/[0.14] to-violetneon/[0.08] p-4">
+                  <div className="flex items-start gap-3">
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] p-1.5">
+                      <SocialIcon icon="send" className="h-full w-full" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[0.88rem] font-extrabold leading-6 text-white">{t.order.botTitle}</p>
+                      <p className="mt-1 text-[0.76rem] leading-6 text-silver/65">{t.order.botNote}</p>
+                    </div>
+                  </div>
+                  <a
+                    href={TELEGRAM_BOT.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary mt-4 w-full"
+                  >
+                    <SocialIcon icon="send" className="h-[18px] w-[18px]" />
+                    {t.order.botCta}
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                  <p className="mt-2.5 text-center text-[0.68rem] text-silver/40" dir="ltr">
+                    {TELEGRAM_BOT.handle}
+                  </p>
+                </div>
 
                 <div className="mt-7">
                   <h4 className="flex items-center gap-2 text-[0.8rem] font-bold text-silver/85">

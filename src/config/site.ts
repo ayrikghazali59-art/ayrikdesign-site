@@ -234,6 +234,12 @@ export const CHANNELS = [
   },
 ] as const;
 
+/** AYRIKDESIGN customer service bot on Telegram. */
+export const TELEGRAM_BOT = {
+  handle: '@Ayrikdesign_Ai_bot',
+  url: 'https://t.me/Ayrikdesign_Ai_bot',
+} as const;
+
 export type Social = (typeof SOCIALS)[number];
 export type Channel = (typeof CHANNELS)[number];
 export type SocialIconKey = Social['icon'] | Channel['icon'];
