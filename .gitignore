@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-ssr
+shots
+raw-images
+*.local
+*.tsbuildinfo
+.DS_Store
