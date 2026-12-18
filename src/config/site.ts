@@ -183,6 +183,7 @@ export const SOCIALS = [
   {
     id: 'instagram',
     name: 'Instagram',
+    label: { fa: 'اینستاگرام', en: 'Instagram' },
     handle: '@ayri.kdesign08',
     url: 'https://www.instagram.com/ayri.kdesign08/',
     icon: 'instagram',
@@ -190,6 +191,7 @@ export const SOCIALS = [
   {
     id: 'telegram',
     name: 'Telegram',
+    label: { fa: 'تلگرام', en: 'Telegram' },
     handle: '@AyrikDsaeaing',
     url: 'https://t.me/AyrikDsaeaing',
     icon: 'send',
@@ -197,6 +199,7 @@ export const SOCIALS = [
   {
     id: 'rubika',
     name: 'Rubika',
+    label: { fa: 'روبیکا', en: 'Rubika' },
     handle: 'rubika.ir/ayrik007',
     url: 'https://rubika.ir/ayrik007',
     icon: 'message',
@@ -204,6 +207,7 @@ export const SOCIALS = [
   {
     id: 'eitaa',
     name: 'Eitaa',
+    label: { fa: 'ایتا', en: 'Eitaa' },
     handle: 'eitaa.com/ayrik008',
     url: 'https://eitaa.com/ayrik008',
     icon: 'messages',

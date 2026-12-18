@@ -246,10 +246,11 @@ export function Navbar() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={social.name}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-silver/80 transition-all hover:border-electric-light/50 hover:bg-electric/15 hover:text-white"
+                      aria-label={social.label[lang]}
+                      title={social.label[lang]}
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] p-3 transition-all hover:border-electric-light/50 hover:bg-electric/15"
                     >
-                      <SocialIcon icon={social.icon} className="h-[18px] w-[18px]" />
+                      <SocialIcon icon={social.icon} className="h-full w-full" />
                     </a>
                   ))}
                 </div>

@@ -46,9 +46,9 @@ export function Footer({ onSelectService }: FooterProps) {
                   rel="noopener noreferrer"
                   aria-label={social.name}
                   title={social.name}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-silver/75 transition-all duration-300 hover:-translate-y-0.5 hover:border-electric-light/50 hover:bg-electric/15 hover:text-white"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] p-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-electric-light/50 hover:bg-electric/15"
                 >
-                  <SocialIcon icon={social.icon} className="h-[17px] w-[17px]" />
+                  <SocialIcon icon={social.icon} className="h-full w-full" />
                 </a>
               ))}
             </div>
@@ -102,8 +102,8 @@ export function Footer({ onSelectService }: FooterProps) {
                     rel="noopener noreferrer"
                     className="group flex items-center gap-2.5 text-[0.82rem] text-silver/55 transition-colors duration-300 hover:text-white"
                   >
-                    <SocialIcon icon={social.icon} className="h-[15px] w-[15px] shrink-0 text-electric-light/70" />
-                    <span className="font-latin text-[0.76rem]">{social.name}</span>
+                    <SocialIcon icon={social.icon} className="h-[18px] w-[18px] shrink-0" />
+                    <span className="text-[0.8rem]">{social.label[lang]}</span>
                     <span className="truncate text-[0.7rem] text-silver/35" dir="ltr">
                       {social.handle}
                     </span>
@@ -123,7 +123,7 @@ export function Footer({ onSelectService }: FooterProps) {
                     rel="noopener noreferrer"
                     className="group inline-flex items-center gap-2 text-[0.82rem] text-silver/55 transition-colors duration-300 hover:text-white"
                   >
-                    <SocialIcon icon={channel.icon} className="h-[15px] w-[15px] shrink-0 text-violetneon-light/80" />
+                    <SocialIcon icon={channel.icon} className="h-[18px] w-[18px] shrink-0" />
                     {channel.name[lang]}
                   </a>
                 </li>

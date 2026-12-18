@@ -305,21 +305,36 @@ export function Order({ selectedService, onServiceChange }: OrderProps) {
                 </h4>
                 <p className="mt-2 text-[0.76rem] leading-6 text-silver/50">{t.order.sendNote}</p>
 
+                <div className="mt-4 rounded-2xl border border-electric-light/20 bg-electric/[0.07] p-4">
+                  <p className="text-[0.84rem] font-extrabold text-white">{t.order.guideTitle}</p>
+                  <ol className="mt-3 space-y-2.5">
+                    {[t.order.guideStep1, t.order.guideStep2].map((step, index) => (
+                      <li key={step} className="flex items-start gap-3 text-[0.82rem] leading-7 text-silver/85">
+                        <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-electric to-violetneon font-latin text-[0.78rem] font-bold text-white">
+                          {lang === 'fa' ? ['۱', '۲'][index] : index + 1}
+                        </span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="mt-3 text-[0.7rem] leading-6 text-silver/45">{t.order.guideHint}</p>
+                </div>
+
                 <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                   {SOCIALS.map((social) => (
                     <button
                       key={social.id}
                       type="button"
-                      onClick={() => void handlePlatform(social.url, social.name)}
-                      aria-label={t.order.openPlatform.replace('{platform}', social.name)}
+                      onClick={() => void handlePlatform(social.url, social.label[lang])}
+                      aria-label={t.order.openPlatform.replace('{platform}', social.label[lang])}
                       className="group flex items-center gap-2.5 rounded-2xl border border-white/[0.09] bg-white/[0.035] p-2.5 text-start transition-all duration-300 hover:-translate-y-0.5 hover:border-electric-light/50 hover:bg-electric/[0.12] hover:shadow-[0_14px_30px_-18px_rgba(59,130,255,0.9)] sm:flex-col sm:justify-center sm:gap-2 sm:p-3.5 sm:text-center"
                     >
-                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-electric/25 to-violetneon/25 text-white transition-transform duration-300 group-hover:scale-105">
-                        <SocialIcon icon={social.icon} className="h-[17px] w-[17px]" />
+                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] p-1.5 transition-transform duration-300 group-hover:scale-105">
+                        <SocialIcon icon={social.icon} className="h-full w-full" />
                       </span>
                       <span className="flex min-w-0 flex-col sm:items-center">
-                        <span className="text-[0.78rem] font-bold text-white">{social.name}</span>
-                        <span className="hidden max-w-full truncate text-[0.62rem] text-silver/40 sm:block" dir="ltr">
+                        <span className="text-[0.82rem] font-extrabold text-white">{social.label[lang]}</span>
+                        <span className="max-w-full truncate text-[0.62rem] text-silver/45" dir="ltr">
                           {social.handle}
                         </span>
                       </span>
@@ -358,11 +373,11 @@ export function Order({ selectedService, onServiceChange }: OrderProps) {
                           rel="noopener noreferrer"
                           className="group flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3 transition-all duration-300 hover:border-electric-light/40 hover:bg-white/[0.06]"
                         >
-                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-electric/25 to-violetneon/25 text-white">
-                            <SocialIcon icon={social.icon} className="h-[18px] w-[18px]" />
+                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] p-1.5">
+                            <SocialIcon icon={social.icon} className="h-full w-full" />
                           </span>
                           <span className="flex min-w-0 flex-col">
-                            <span className="text-[0.86rem] font-bold leading-5 text-white">{social.name}</span>
+                            <span className="text-[0.86rem] font-bold leading-5 text-white">{social.label[lang]}</span>
                             <span className="truncate text-[0.7rem] leading-5 text-silver/45" dir="ltr">
                               {social.handle}
                             </span>
@@ -393,8 +408,8 @@ export function Order({ selectedService, onServiceChange }: OrderProps) {
                           rel="noopener noreferrer"
                           className="group flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3 transition-all duration-300 hover:border-violetneon/45 hover:bg-white/[0.06]"
                         >
-                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-violetneon/30 to-electric/20 text-white">
-                            <SocialIcon icon={channel.icon} className="h-[18px] w-[18px]" />
+                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] p-1.5">
+                            <SocialIcon icon={channel.icon} className="h-full w-full" />
                           </span>
                           <span className="flex min-w-0 flex-col text-start">
                             <span className="text-[0.84rem] font-bold leading-6 text-white">{channel.name[lang]}</span>
