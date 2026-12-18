@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { ArrowLeft, Images, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { CrownIcon } from './Logo';
 
 const HeroScene = lazy(() => import('./three/HeroScene'));
 
@@ -119,9 +120,31 @@ export function Hero() {
         variants={containerVariants}
         initial="hidden"
         animate="show"
-        className="container-x relative z-10 flex flex-1 flex-col items-center pb-10 pt-[33svh] text-center sm:pt-[35svh] md:pt-[38svh] lg:pt-[45.5svh] xl:pt-[45.5svh]"
+        className="container-x relative z-10 flex flex-1 flex-col items-center pb-8 pt-[6.4rem] text-center sm:pt-[7rem] md:pt-[7.4rem] lg:pt-[7.8rem]"
       >
-        <motion.div variants={itemVariants} className="eyebrow !text-[0.68rem] sm:!text-[0.76rem]">
+        {/* Clear hybrid logo: a readable chrome wordmark floating over the 3D scene */}
+        <motion.div variants={itemVariants} className="relative flex flex-col items-center">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-14 -inset-y-6 -z-10 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(4,5,10,0.78),rgba(4,5,10,0.32)_55%,transparent_76%)] blur-2xl"
+          />
+          <CrownIcon className="relative h-8 w-16 shrink-0 drop-shadow-[0_4px_16px_rgba(0,0,0,0.7)] sm:h-10 sm:w-20 md:h-12 md:w-24" />
+          <span
+            dir="ltr"
+            aria-label="AYRIK"
+            className="hero-wordmark relative mt-1.5 font-latin text-[clamp(3.6rem,13.5vw,9.6rem)] font-extrabold leading-[0.95] tracking-[0.06em] sm:mt-2"
+          >
+            AYRIK
+          </span>
+          <span
+            dir="ltr"
+            className="relative mt-2 font-latin text-[clamp(0.85rem,2.1vw,1.4rem)] font-bold leading-none tracking-[0.46em] ps-[0.46em] text-silver [text-shadow:0_2px_14px_rgba(0,0,0,0.8)] sm:mt-3"
+          >
+            DESIGN
+          </span>
+        </motion.div>
+
+        <motion.div variants={itemVariants} className="eyebrow mt-6 !text-[0.68rem] sm:mt-7 sm:!text-[0.76rem]">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-electric-light opacity-70" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-electric-light shadow-[0_0_10px_2px_rgba(124,176,255,0.8)]" />

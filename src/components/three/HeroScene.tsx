@@ -1,9 +1,7 @@
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
-import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Float, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
-import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
-import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
 
 type Variant = 'mobile' | 'tablet' | 'desktop';
 
@@ -31,8 +29,8 @@ const LAYOUTS: Record<Variant, SceneLayout> = {
     z: 9.8,
     fov: 38,
     brandScale: 0.95,
-    brandY: 1.02,
-    ringScale: 1,
+    brandY: 1.34,
+    ringScale: 1.12,
     knot: [-3.55, 0.35, -1.2],
     knotScale: 0.6,
     ico: [3.5, 0.95, -0.6],
@@ -53,8 +51,8 @@ const LAYOUTS: Record<Variant, SceneLayout> = {
     z: 10.4,
     fov: 39,
     brandScale: 0.82,
-    brandY: 1.32,
-    ringScale: 0.86,
+    brandY: 1.5,
+    ringScale: 0.96,
     knot: [-3.0, 0.35, -1.4],
     knotScale: 0.46,
     ico: [3.05, 0.95, -0.7],
@@ -73,8 +71,8 @@ const LAYOUTS: Record<Variant, SceneLayout> = {
     z: 11.5,
     fov: 42,
     brandScale: 0.58,
-    brandY: 2.36,
-    ringScale: 0.58,
+    brandY: 2.95,
+    ringScale: 0.62,
     knot: [-1.68, 2.86, -1.7],
     knotScale: 0.2,
     ico: [1.66, 2.86, -1.0],
@@ -264,103 +262,6 @@ function Shard({
   );
 }
 
-/** The extruded silver AYRIK wordmark with an extruded crown above it. */
-function BrandMark() {
-  const font = useLoader(FontLoader, `${import.meta.env.BASE_URL}models/ayrik-typeface.json`);
-
-  const { geometry, width, height } = useMemo(() => {
-    const geo = new TextGeometry('AYRIK', {
-      font,
-      size: 1,
-      depth: 0.24,
-      curveSegments: 6,
-      bevelEnabled: true,
-      bevelThickness: 0.05,
-      bevelSize: 0.04,
-      bevelSegments: 3,
-    });
-    geo.computeBoundingBox();
-    const box = geo.boundingBox as THREE.Box3;
-    const w = box.max.x - box.min.x;
-    const h = box.max.y - box.min.y;
-    geo.translate(-(box.max.x + box.min.x) / 2, -(box.max.y + box.min.y) / 2, -(box.max.z + box.min.z) / 2);
-    geo.computeVertexNormals();
-    return { geometry: geo, width: w, height: h };
-  }, [font]);
-
-  const crownGeometry = useMemo(() => {
-    const shape = new THREE.Shape();
-    shape.moveTo(-0.68, 0);
-    shape.lineTo(0.68, 0);
-    shape.lineTo(0.82, 0.36);
-    shape.lineTo(0.4, 0.14);
-    shape.lineTo(0.38, 0.58);
-    shape.lineTo(0.13, 0.22);
-    shape.lineTo(0, 0.82);
-    shape.lineTo(-0.13, 0.22);
-    shape.lineTo(-0.38, 0.58);
-    shape.lineTo(-0.4, 0.14);
-    shape.lineTo(-0.82, 0.36);
-    shape.closePath();
-    const geo = new THREE.ExtrudeGeometry(shape, {
-      depth: 0.11,
-      bevelEnabled: true,
-      bevelSize: 0.03,
-      bevelThickness: 0.024,
-      bevelSegments: 3,
-      curveSegments: 4,
-    });
-    geo.translate(0, 0, -0.055);
-    geo.computeVertexNormals();
-    return geo;
-  }, []);
-
-  useEffect(() => () => geometry.dispose(), [geometry]);
-  useEffect(() => () => crownGeometry.dispose(), [crownGeometry]);
-
-  const crownScale = Math.min(0.92, Math.max(0.56, (width * 0.22) / 1.64));
-  const crownY = height / 2 + 0.3 + 0.41 * crownScale;
-
-  const gems: { p: [number, number, number]; r: number; color: string; emissive: string }[] = [
-    { p: [-0.82, 0.345, 0.07], r: 0.07, color: '#9cc2ff', emissive: '#2563eb' },
-    { p: [0, 0.805, 0.07], r: 0.085, color: '#d6e4ff', emissive: '#3b82f6' },
-    { p: [0.82, 0.345, 0.07], r: 0.07, color: '#c4b5fd', emissive: '#7c3aed' },
-  ];
-
-  return (
-    <Float speed={1.25} rotationIntensity={0.14} floatIntensity={0.28} floatingRange={[-0.06, 0.06]}>
-      <group>
-        <mesh geometry={geometry}>
-          <meshPhysicalMaterial {...CHROME} roughness={0.15} envMapIntensity={2.1} />
-        </mesh>
-
-        <group position={[0, crownY, 0.02]} scale={crownScale}>
-          <mesh geometry={crownGeometry}>
-            <meshPhysicalMaterial {...CHROME} roughness={0.14} envMapIntensity={2.2} />
-          </mesh>
-          <mesh position={[0, -0.075, 0]}>
-            <boxGeometry args={[1.64, 0.12, 0.19]} />
-            <meshPhysicalMaterial {...CHROME} roughness={0.14} envMapIntensity={2.15} />
-          </mesh>
-          {gems.map((gem, index) => (
-            <mesh key={index} position={gem.p}>
-              <sphereGeometry args={[gem.r, 20, 20]} />
-              <meshPhysicalMaterial
-                color={gem.color}
-                emissive={gem.emissive}
-                emissiveIntensity={1.8}
-                roughness={0.08}
-                metalness={0.25}
-                clearcoat={1}
-              />
-            </mesh>
-          ))}
-        </group>
-      </group>
-    </Float>
-  );
-}
-
 function Halo({ scale, y }: { scale: number; y: number }) {
   return (
     <group>
@@ -488,21 +389,13 @@ function SceneContent() {
   const variant: Variant = size.width < 768 ? 'mobile' : size.width < 1180 ? 'tablet' : 'desktop';
   const layout = LAYOUTS[variant];
 
-  // On compact screens the logo scales with the viewport aspect so it never looks tiny or overflows.
-  const isMobile = variant === 'mobile';
-  const aspect = size.width / Math.max(1, size.height);
-  const brandScale = isMobile ? Math.min(0.8, Math.max(0.52, 0.58 * (aspect / 0.461))) : layout.brandScale;
-  const brandY = isMobile ? 3.33 - 1.68 * brandScale : layout.brandY;
-  const ringScale = brandScale * 1.06;
-  const mobileSpread = brandScale / 0.58;
-  const mobileShiftY = brandY - 2.36;
-  const shift = (point: [number, number, number]): [number, number, number] =>
-    isMobile ? [point[0] * mobileSpread, point[1] + mobileShiftY, point[2]] : point;
-  const knotPos = shift(layout.knot);
-  const icoPos = shift(layout.ico);
-  const octaPos = shift(layout.octa);
-  const torusPos = shift(layout.torus);
-  const shards = layout.shards.map((shard) => ({ ...shard, pos: shift(shard.pos) }));
+  const brandY = layout.brandY;
+  const ringScale = layout.ringScale;
+  const knotPos = layout.knot;
+  const icoPos = layout.ico;
+  const octaPos = layout.octa;
+  const torusPos = layout.torus;
+  const shards = layout.shards;
 
   useLayoutEffect(() => {
     const cam = camera as THREE.PerspectiveCamera;
@@ -562,10 +455,6 @@ function SceneContent() {
 
         <group ref={world}>
           <Halo scale={ringScale} y={brandY} />
-
-          <group position={[0, brandY, 0]} scale={brandScale}>
-            <BrandMark />
-          </group>
 
           <ChromeKnot position={knotPos} scale={layout.knotScale} />
           <GlassIcosahedron position={icoPos} radius={layout.icoRadius} />
