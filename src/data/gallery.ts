@@ -103,15 +103,15 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     tag: { fa: 'تبلیغ خوراکی', en: 'Food ad' },
   },
   {
-    id: 'real-poster-cinematic-blue-mask',
-    category: 'poster-banner',
-    title: { fa: 'پوستر سینمایی مردانه', en: 'Cinematic Portrait Poster' },
+    id: 'real-profile-blue-mask',
+    category: 'profile-photo',
+    title: { fa: 'عکس پروفایل', en: 'Profile Picture' },
     description: {
-      fa: 'پوستر سینمایی با پرتره مردانه، ماسک مشکی با ترک نئونی آبی و فضای دود آبی.',
-      en: 'A cinematic poster with a male portrait, a black mask with a glowing blue neon crack and blue smoke.',
+      fa: 'عکس پروفایل با پرتره مردانه، ماسک مشکی با ترک نئونی آبی و فضای دود آبی؛ مناسب صفحه‌های شخصی و شبکه‌های اجتماعی.',
+      en: 'A profile picture with a male portrait, a black mask with a glowing blue neon crack and blue smoke, made for personal pages and social media.',
     },
-    image: asset('/images/work-poster-blue-mask.webp'),
+    image: asset('/images/work-profile-blue-mask.webp'),
     aspect: 'portrait',
-    tag: { fa: 'پوستر', en: 'Poster' },
+    tag: { fa: 'عکس پروفایل', en: 'Profile picture' },
   },
 ];

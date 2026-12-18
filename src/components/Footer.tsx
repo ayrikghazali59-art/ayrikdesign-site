@@ -124,7 +124,11 @@ export function Footer({ onSelectService }: FooterProps) {
                     className="group inline-flex items-center gap-2 text-[0.82rem] text-silver/55 transition-colors duration-300 hover:text-white"
                   >
                     <SocialIcon icon={channel.icon} className="h-[18px] w-[18px] shrink-0" />
-                    {channel.name[lang]}
+                    <span className="text-[0.8rem]">{channel.name[lang]}</span>
+                    <span className="truncate text-[0.7rem] text-silver/35" dir="ltr">
+                      {channel.handle}
+                    </span>
+                    <ArrowUpRight size={12} className="ms-auto shrink-0 text-silver/25 transition-colors group-hover:text-electric-light" aria-hidden="true" />
                   </a>
                 </li>
               ))}

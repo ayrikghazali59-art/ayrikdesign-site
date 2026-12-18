@@ -414,7 +414,7 @@ export function Order({ selectedService, onServiceChange }: OrderProps) {
                           <span className="flex min-w-0 flex-col text-start">
                             <span className="text-[0.84rem] font-bold leading-6 text-white">{channel.name[lang]}</span>
                             <span className="truncate text-[0.68rem] leading-5 text-silver/45" dir="ltr">
-                              {channel.url.replace('https://', '')}
+                              {channel.handle}
                             </span>
                           </span>
                           <ArrowUpRight
