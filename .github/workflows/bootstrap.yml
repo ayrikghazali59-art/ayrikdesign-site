@@ -1,0 +1,25 @@
+name: Apply site update
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Replace site files
+        run: |
+          set -e
+          curl -fsSL "https://tmpfiles.org/dl/1797607544.c4a6e2f8e8a9731e/wmABBcMNqFSw/ayrik-update.tar.gz" -o /tmp/site.tar.gz
+          file /tmp/site.tar.gz
+          rm -rf public/images
+          tar -xzf /tmp/site.tar.gz -C .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Clean gallery to 12 real works, honest names, readable logo"
+          git push
