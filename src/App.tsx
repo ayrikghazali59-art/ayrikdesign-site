@@ -1,6 +1,7 @@
 import { AnimatePresence } from 'framer-motion';
 import { useCallback, useEffect, useState } from 'react';
 import { About } from './components/About';
+import { AndroidApp } from './components/AndroidApp';
 import { BackToTop } from './components/BackToTop';
 import { CursorGlow } from './components/CursorGlow';
 import { Footer } from './components/Footer';
@@ -35,6 +36,7 @@ function Site() {
         <About />
         <Process />
         <Order selectedService={selectedService} onServiceChange={setSelectedService} />
+        <AndroidApp />
       </main>
       <Footer onSelectService={handleSelectService} />
       <BackToTop />

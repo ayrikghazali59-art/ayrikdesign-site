@@ -234,6 +234,13 @@ export const CHANNELS = [
   },
 ] as const;
 
+/** AYRIKDESIGN Android app: this URL always serves the latest APK version. */
+export const ANDROID_APP = {
+  url: 'https://ayrikdesign.ayrikghazali59.workers.dev/AYRIKDESIGN.apk',
+  fileName: 'AYRIKDESIGN.apk',
+  version: '1.0.13',
+} as const;
+
 /** AYRIKDESIGN customer service bot on Telegram. */
 export const TELEGRAM_BOT = {
   handle: '@Ayrikdesign_Ai_bot',

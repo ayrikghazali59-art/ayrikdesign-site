@@ -1,7 +1,9 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion, type Variants } from 'framer-motion';
-import { ArrowLeft, Images, Sparkles } from 'lucide-react';
+import { ArrowLeft, Download, Images, Sparkles } from 'lucide-react';
+import { ANDROID_APP } from '../config/site';
 import { useLanguage } from '../context/LanguageContext';
+import { AndroidIcon } from './AndroidIcon';
 import { CrownIcon } from './Logo';
 
 const HeroScene = lazy(() => import('./three/HeroScene'));
@@ -171,7 +173,7 @@ export function Hero() {
           {t.hero.subtitle}
         </motion.p>
 
-        <motion.div variants={itemVariants} className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4 md:mt-9">
+        <motion.div variants={itemVariants} className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4 md:mt-9">
           <a href="#gallery" className="btn btn-primary group w-full sm:w-auto">
             <Images size={18} aria-hidden="true" />
             {t.hero.viewWork}
@@ -180,6 +182,16 @@ export function Hero() {
           <a href="#order" className="btn btn-ghost group w-full sm:w-auto">
             <Sparkles size={17} className="text-electric-light" aria-hidden="true" />
             {t.hero.startOrder}
+          </a>
+          <a
+            href={ANDROID_APP.url}
+            download={ANDROID_APP.fileName}
+            rel="noopener"
+            className="btn btn-ghost group w-full border-emerald-400/30 sm:w-auto"
+          >
+            <AndroidIcon className="h-[1.1rem] w-[1.1rem] text-emerald-400" />
+            {t.hero.androidApp}
+            <Download size={16} className="text-emerald-400" aria-hidden="true" />
           </a>
         </motion.div>
       </motion.div>
